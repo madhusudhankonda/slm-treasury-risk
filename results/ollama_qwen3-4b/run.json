@@ -1,0 +1,8 @@
+{
+  "backend": "ollama",
+  "model": "qwen3:4b",
+  "effort": null,
+  "constrained": false,
+  "schema_in_prompt": true,
+  "split": "test"
+}
