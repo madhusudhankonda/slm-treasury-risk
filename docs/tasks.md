@@ -1,7 +1,8 @@
 # Task specifications and success metrics
 
 All tasks return a single JSON object that must validate against its schema in [`schemas/`](../schemas/).
-JSON validity is measured for every task: **an output that does not parse or validate scores zero on every field.**
+JSON validity is measured for every task: **an output that is not a JSON object scores zero on every metric**, and
+schema validity is reported as its own metric.
 
 The fictional bank's rules live in [`slmgen/config.py`](../slmgen/config.py) and are published as policy documents in
 [`data/policies/`](../data/policies/). Where a task depends on a policy value, the label is computed from it.

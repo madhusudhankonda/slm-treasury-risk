@@ -41,7 +41,7 @@ Offline pipeline: **synthetic data → baselines → LoRA fine-tuning → evalua
 |---|---|---|
 | 0. Setup | Repo, task specs, JSON schemas, metrics | ✅ done |
 | 1. Synthetic data | Generator, train/val/test splits, router/guardrail set, policy docs, policy Q&A | ✅ done |
-| 2. Baselines | Base Qwen3 4B and a frontier model on the test sets | next |
+| 2. Baselines | Eval harness; base Qwen3 4B (Ollama) vs Claude Sonnet 5.5 on the test sets | 🔄 harness built, runs pending |
 | 3. Fine-tune | LoRA experts for Treasury and Risk, re-run the eval | |
 | 4. Router + guardrail | Train the ~1B model, confidence-based frontier fallback | |
 | 5. Demo app | Routing path, answer, side-by-side cost/latency/accuracy panel, served via Ollama | |
@@ -71,7 +71,14 @@ python -m slmgen.validate --data data     # schema checks, label consistency, tr
 python -m pytest -q
 ```
 
-Scale up with `--train 5000`, or change the bank's limits and thresholds in
+Run the baselines (details in [docs/baselines.md](docs/baselines.md)):
+
+```bash
+scripts/run_baselines.sh 50          # Qwen3 4B via Ollama + Claude Sonnet 5.5, 50 examples per task
+cat results/report.md
+```
+
+Scale up the data with `--train 5000`, or change the bank's limits and thresholds in
 [slmgen/config.py](slmgen/config.py): the policy documents and every label are regenerated from it.
 
 ## The data
@@ -113,6 +120,13 @@ slmgen/            synthetic data generator
   schemas.py       JSON Schemas for every output
   generate.py      CLI: writes data/ and schemas/
   validate.py      CLI: checks a generated dataset
+slmeval/           evaluation harness
+  backends.py      Ollama (local), Anthropic API, and a gold oracle for self-tests
+  scoring.py       per-task metrics
+  run.py           CLI: run a model over the test sets (resumable)
+  report.py        CLI: results/report.md with accuracy, latency and cost
+scripts/           run_baselines.sh
+results/           evaluation outputs
 schemas/           exported JSON Schemas
 data/              generated dataset (committed for convenience; regenerate any time)
 docs/              task specs, metrics and examples
