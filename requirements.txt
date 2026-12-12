@@ -3,3 +3,6 @@ jsonschema>=4.18
 pytest>=7
 # Evaluation: frontier baseline
 anthropic>=2.0
+# Playground UI (scripts/playground.sh)
+streamlit>=1.50
+pandas>=2.0
