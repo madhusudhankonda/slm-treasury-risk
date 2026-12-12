@@ -1,0 +1,27 @@
+{
+  "extraction": {
+    "train": 2000,
+    "val": 200,
+    "test": 300
+  },
+  "incident_classification": {
+    "train": 2000,
+    "val": 200,
+    "test": 300
+  },
+  "limit_check": {
+    "train": 2000,
+    "val": 200,
+    "test": 300
+  },
+  "committee_summary": {
+    "train": 2000,
+    "val": 200,
+    "test": 300
+  },
+  "router_guardrail": {
+    "train": 3000,
+    "val": 300,
+    "test": 450
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "title": "limit_check",
+  "type": "object",
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "lines_checked": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "breach_detected": {
+      "type": "boolean"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "limit_type": {
+            "enum": [
+              "counterparty_credit",
+              "country",
+              "fx_net_open_position",
+              "settlement"
+            ]
+          },
+          "entity": {
+            "type": "string"
+          },
+          "limit_eur": {
+            "type": "number",
+            "minimum": 0
+          },
+          "exposure_eur": {
+            "type": "number",
+            "minimum": 0
+          },
+          "utilisation_pct": {
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "warning",
+              "breach",
+              "hard_breach"
+            ]
+          }
+        },
+        "required": [
+          "limit_type",
+          "entity",
+          "limit_eur",
+          "exposure_eur",
+          "utilisation_pct",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "overall_action": {
+      "enum": [
+        "none",
+        "monitor",
+        "notify_head_of_treasury",
+        "escalate_to_cro"
+      ]
+    }
+  },
+  "required": [
+    "as_of",
+    "lines_checked",
+    "breach_detected",
+    "findings",
+    "overall_action"
+  ],
+  "additionalProperties": false
+}

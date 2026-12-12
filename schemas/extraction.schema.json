@@ -1,0 +1,134 @@
+{
+  "title": "extraction",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "message_type": {
+          "const": "payment"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "value_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "ordering_customer": {
+          "type": "string"
+        },
+        "beneficiary_name": {
+          "type": "string"
+        },
+        "beneficiary_iban": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}\\d{2}[A-Z0-9]{11,30}$"
+        },
+        "beneficiary_bic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z0-9]{8}([A-Z0-9]{3})?$"
+        },
+        "reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "charges": {
+          "enum": [
+            "OUR",
+            "SHA",
+            "BEN",
+            null
+          ]
+        }
+      },
+      "required": [
+        "message_type",
+        "amount",
+        "currency",
+        "value_date",
+        "ordering_customer",
+        "beneficiary_name",
+        "beneficiary_iban",
+        "beneficiary_bic",
+        "reference",
+        "charges"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_type": {
+          "const": "fx_deal"
+        },
+        "deal_type": {
+          "enum": [
+            "spot",
+            "forward"
+          ]
+        },
+        "trade_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "value_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "counterparty": {
+          "type": "string"
+        },
+        "buy_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "buy_amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sell_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "sell_amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "deal_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "message_type",
+        "deal_type",
+        "trade_date",
+        "value_date",
+        "counterparty",
+        "buy_currency",
+        "buy_amount",
+        "sell_currency",
+        "sell_amount",
+        "rate",
+        "deal_reference"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

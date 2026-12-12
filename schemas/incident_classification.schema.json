@@ -1,0 +1,86 @@
+{
+  "title": "incident_classification",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "enum": [
+        "internal_fraud",
+        "external_fraud",
+        "employment_practices",
+        "clients_products_business_practices",
+        "damage_physical_assets",
+        "business_disruption_systems",
+        "execution_delivery_process"
+      ]
+    },
+    "business_line": {
+      "enum": [
+        "treasury",
+        "corporate_banking",
+        "financial_institutions",
+        "trade_finance",
+        "payments_operations",
+        "equity",
+        "it",
+        "hr",
+        "facilities"
+      ]
+    },
+    "estimated_loss_eur": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "personal_data_involved": {
+      "type": "boolean"
+    },
+    "sanctions_related": {
+      "type": "boolean"
+    },
+    "client_impact": {
+      "type": "boolean"
+    },
+    "near_miss": {
+      "type": "boolean"
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "escalate_to": {
+      "enum": [
+        "cro",
+        "executive_committee",
+        "head_of_operational_risk",
+        "line_manager"
+      ]
+    },
+    "report_within_hours": {
+      "enum": [
+        4,
+        24,
+        72,
+        120
+      ]
+    }
+  },
+  "required": [
+    "event_type",
+    "business_line",
+    "estimated_loss_eur",
+    "personal_data_involved",
+    "sanctions_related",
+    "client_impact",
+    "near_miss",
+    "severity",
+    "escalate_to",
+    "report_within_hours"
+  ],
+  "additionalProperties": false
+}

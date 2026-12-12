@@ -1,0 +1,3 @@
+# Phase 0-1: data generation and validation (generator itself is pure Python stdlib)
+jsonschema>=4.18
+pytest>=7

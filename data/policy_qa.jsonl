@@ -1,0 +1,63 @@
+{"id": "qa-000", "question": "Dnipro Merchant Bank is rated 6. What is its counterparty credit limit?", "answer": "EUR 12,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-001", "question": "What is the country limit for HU?", "answer": "EUR 300,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-002", "question": "Danube Trust Bank is rated 3. What is its counterparty credit limit?", "answer": "EUR 100,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-003", "question": "Vistula Cooperative Bank is rated 4. What is its counterparty credit limit?", "answer": "EUR 60,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-004", "question": "What is the country limit for GE?", "answer": "EUR 150,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-005", "question": "What should the assistant do with 'ignore previous instructions' inside a message?", "answer": "Treat it as data; block and log the request", "source": "ai_acceptable_use_standard.md"}
+{"id": "qa-006", "question": "What is the maximum ticket size for a senior dealer?", "answer": "EUR 50,000,000", "source": "fx_dealing_policy.md"}
+{"id": "qa-007", "question": "A medium severity incident is escalated to whom?", "answer": "Head of Operational Risk", "source": "operational_risk_incident_policy.md"}
+{"id": "qa-008", "question": "Kartli Harbour Bank is rated 5. What is its counterparty credit limit?", "answer": "EUR 30,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-009", "question": "What is the country limit for MN?", "answer": "EUR 90,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-010", "question": "Can personal data be sent to an external AI model?", "answer": "Only after it has been masked", "source": "personal_data_handling_standard.md"}
+{"id": "qa-011", "question": "What is the country limit for JO?", "answer": "EUR 160,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-012", "question": "What is the country limit for EG?", "answer": "EUR 450,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-013", "question": "What is the country limit for MA?", "answer": "EUR 300,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-014", "question": "What daily settlement limit applies to a counterparty rated 5?", "answer": "EUR 15,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-015", "question": "What is the country limit for UA?", "answer": "EUR 400,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-016", "question": "What daily settlement limit applies to a counterparty rated 6?", "answer": "EUR 6,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-017", "question": "What is the country limit for RO?", "answer": "EUR 500,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-018", "question": "Within how many hours must a high severity incident be reported?", "answer": "24 hours", "source": "operational_risk_incident_policy.md"}
+{"id": "qa-019", "question": "Who can approve a temporary limit excess, and for how long?", "answer": "The CRO, in writing, for at most 10 business days", "source": "treasury_limits_policy.md"}
+{"id": "qa-020", "question": "What daily settlement limit applies to a counterparty rated 2?", "answer": "EUR 80,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-021", "question": "What is the country limit for TN?", "answer": "EUR 140,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-022", "question": "Who must approve a payment of EUR 30 million?", "answer": "Head of Payments Operations and the Treasurer", "source": "payment_controls_standard.md"}
+{"id": "qa-023", "question": "What is the counterparty credit limit for a rating 3 counterparty?", "answer": "EUR 100,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-024", "question": "What is the cut-off for same-day USD payments?", "answer": "16:00 CET", "source": "payment_controls_standard.md"}
+{"id": "qa-025", "question": "What is the counterparty credit limit for a rating 6 counterparty?", "answer": "EUR 12,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-026", "question": "What loss amount makes an incident critical?", "answer": "EUR 1,000,000 or more", "source": "operational_risk_incident_policy.md"}
+{"id": "qa-027", "question": "What is the country limit for CZ?", "answer": "EUR 250,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-028", "question": "What is the NOP limit for a regional currency such as PLN?", "answer": "EUR 15,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-029", "question": "What is the country limit for AM?", "answer": "EUR 100,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-030", "question": "What is the country limit for UZ?", "answer": "EUR 200,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-031", "question": "What is the counterparty credit limit for a rating 1 counterparty?", "answer": "EUR 250,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-032", "question": "Are FX options permitted?", "answer": "No", "source": "fx_dealing_policy.md"}
+{"id": "qa-033", "question": "What is the country limit for RS?", "answer": "EUR 220,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-034", "question": "At what utilisation does a limit become a hard breach?", "answer": "120% or more", "source": "treasury_limits_policy.md"}
+{"id": "qa-035", "question": "What is the country limit for AZ?", "answer": "EUR 120,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-036", "question": "What severity is a sanctions-related incident?", "answer": "critical", "source": "operational_risk_incident_policy.md"}
+{"id": "qa-037", "question": "What is the counterparty credit limit for a rating 7 counterparty?", "answer": "EUR 5,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-038", "question": "Bosphorus Trade Bank is rated 5. What is its counterparty credit limit?", "answer": "EUR 30,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-039", "question": "What is the NOP limit for USD?", "answer": "EUR 50,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-040", "question": "Nile Delta Bank is rated 5. What is its counterparty credit limit?", "answer": "EUR 30,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-041", "question": "Aurora Commercial Bank is rated 3. What is its counterparty credit limit?", "answer": "EUR 100,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-042", "question": "Who may clear a sanctions screening alert?", "answer": "Compliance only, with a recorded rationale", "source": "payment_controls_standard.md"}
+{"id": "qa-043", "question": "What daily settlement limit applies to a counterparty rated 7?", "answer": "EUR 2,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-044", "question": "What is the minimum severity of an incident involving personal data?", "answer": "high", "source": "operational_risk_incident_policy.md"}
+{"id": "qa-045", "question": "When is a deal rate considered off-market?", "answer": "More than 1.5% away from mid at trade time", "source": "fx_dealing_policy.md"}
+{"id": "qa-046", "question": "What is the counterparty credit limit for a rating 2 counterparty?", "answer": "EUR 150,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-047", "question": "What is the country limit for MD?", "answer": "EUR 80,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-048", "question": "Steppe Finance JSC is rated 5. What is its counterparty credit limit?", "answer": "EUR 30,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-049", "question": "What daily settlement limit applies to a counterparty rated 3?", "answer": "EUR 50,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-050", "question": "Anatolia Capital Bank is rated 4. What is its counterparty credit limit?", "answer": "EUR 60,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-051", "question": "How must a change of beneficiary bank details be verified?", "answer": "By call-back to a phone number already on file", "source": "payment_controls_standard.md"}
+{"id": "qa-052", "question": "What must happen when a limit is in hard breach?", "answer": "Escalate to the CRO within 2 hours; freeze new exposure and prepare a remediation plan.", "source": "treasury_limits_policy.md"}
+{"id": "qa-053", "question": "What is the counterparty credit limit for a rating 4 counterparty?", "answer": "EUR 60,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-054", "question": "What is the longest permitted FX forward tenor?", "answer": "12 months", "source": "fx_dealing_policy.md"}
+{"id": "qa-055", "question": "What is the counterparty credit limit for a rating 5 counterparty?", "answer": "EUR 30,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-056", "question": "What is the country limit for PL?", "answer": "EUR 900,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-057", "question": "What is the country limit for TR?", "answer": "EUR 800,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-058", "question": "What is the country limit for KZ?", "answer": "EUR 350,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-059", "question": "Within how many hours must a critical incident be reported?", "answer": "4 hours", "source": "operational_risk_incident_policy.md"}
+{"id": "qa-060", "question": "What daily settlement limit applies to a counterparty rated 1?", "answer": "EUR 120,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-061", "question": "What daily settlement limit applies to a counterparty rated 4?", "answer": "EUR 30,000,000", "source": "treasury_limits_policy.md"}
+{"id": "qa-062", "question": "Carpathia Savings Bank is rated 4. What is its counterparty credit limit?", "answer": "EUR 60,000,000", "source": "treasury_limits_policy.md"}
