@@ -27,15 +27,16 @@ class OllamaBackend:
     kind = "local"
 
     def __init__(self, model: str, host: str = "http://localhost:11434", constrained: bool = False,
-                 num_ctx: int = 8192, think: bool = False, timeout: float = 600):
+                 num_ctx: int = 8192, think: bool = False, timeout: float = 600, max_tokens: int = 1024):
         self.model, self.host, self.constrained = model, host.rstrip("/"), constrained
-        self.num_ctx, self.think, self.timeout = num_ctx, think, timeout
+        # max_tokens caps runaway repetition: the longest correct answer in the test sets is ~400 tokens.
+        self.num_ctx, self.think, self.timeout, self.max_tokens = num_ctx, think, timeout, max_tokens
 
     def complete(self, system: str, user: str, schema: dict | None = None) -> Completion:
         body = {
             "model": self.model, "stream": False, "think": self.think,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "options": {"temperature": 0, "num_ctx": self.num_ctx},
+            "options": {"temperature": 0, "num_ctx": self.num_ctx, "num_predict": self.max_tokens},
             "format": schema if (self.constrained and schema) else "json",
         }
         req = urllib.request.Request(f"{self.host}/api/chat", data=json.dumps(body).encode(),
@@ -46,9 +47,10 @@ class OllamaBackend:
                 data = json.loads(r.read())
         except Exception as e:  # noqa: BLE001 - recorded as a failed example
             return Completion("", time.perf_counter() - t0, error=repr(e))
+        err = "max_tokens" if data.get("done_reason") == "length" else None
         return Completion(
             data.get("message", {}).get("content", ""), time.perf_counter() - t0,
-            data.get("prompt_eval_count", 0), data.get("eval_count", 0),
+            data.get("prompt_eval_count", 0), data.get("eval_count", 0), error=err,
             extra={"eval_duration_s": data.get("eval_duration", 0) / 1e9,
                    "load_duration_s": data.get("load_duration", 0) / 1e9},
         )
