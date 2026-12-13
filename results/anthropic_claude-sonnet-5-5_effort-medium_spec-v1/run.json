@@ -1,0 +1,9 @@
+{
+  "backend": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "constrained": false,
+  "schema_in_prompt": true,
+  "split": "test",
+  "spec": "v1"
+}
