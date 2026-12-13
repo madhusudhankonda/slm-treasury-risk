@@ -30,7 +30,7 @@ Scores are percentages on the held-out test set. `score` is each task's headline
 | ollama_qwen3-4b | 50 | 53.0 | 95.0 | 62.0 | 16.0 | 44.5 | 12.40s | 58.41s | 715 | 542 | – |
 | ollama_qwen3-4b_constrained | 50 | 49.0 | 98.3 | 50.0 | 100.0 | 42.0 | 13.57s | 22.88s | 715 | 522 | – |
 | anthropic_claude-sonnet-5-5_effort-medium_spec-v1 | 50 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 2.67s | 4.01s | 1,158 | 426 | $5.30 |
-| ollama_qwen3-4b_spec-v1 | 50 | 40.3 | 79.7 | 44.0 | 46.0 | 40.5 | 16.72s | 35.23s | 676 | 466 | – |
+| ollama_qwen3-4b_spec-v1 | 50 | 40.3 | 81.7 | 44.0 | 46.0 | 40.5 | 16.72s | 38.53s | 689 | 781 | – |
 
 ## incident_classification
 
