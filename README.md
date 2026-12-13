@@ -78,6 +78,12 @@ scripts/run_baselines.sh 50          # Qwen3 4B via Ollama + Claude Sonnet 5.5, 
 cat results/report.md
 ```
 
+Try the models in a browser instead of the terminal (details in [docs/playground.md](docs/playground.md)):
+
+```bash
+scripts/playground.sh                # opens http://localhost:8501
+```
+
 Scale up the data with `--train 5000`, or change the bank's limits and thresholds in
 [slmgen/config.py](slmgen/config.py): the policy documents and every label are regenerated from it.
 
@@ -120,6 +126,7 @@ slmgen/            synthetic data generator
   schemas.py       JSON Schemas for every output
   generate.py      CLI: writes data/ and schemas/
   validate.py      CLI: checks a generated dataset
+demo/              playground UI (Streamlit): engine.py has the logic, app.py the screens
 slmeval/           evaluation harness
   backends.py      Ollama (local), Anthropic API, and a gold oracle for self-tests
   scoring.py       per-task metrics
