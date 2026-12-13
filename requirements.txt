@@ -4,5 +4,5 @@ pytest>=7
 # Evaluation: frontier baseline
 anthropic>=2.0
 # Playground UI (scripts/playground.sh)
-streamlit>=1.50
+streamlit>=1.56  # segmented_control(required=) needs 1.56+
 pandas>=2.0
