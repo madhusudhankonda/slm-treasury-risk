@@ -54,6 +54,8 @@ def main(argv=None):
     ap.add_argument("--effort", default="medium", help="anthropic: low|medium|high|xhigh|max")
     ap.add_argument("--host", default="http://localhost:11434")
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--retry-errors", action="store_true",
+                    help="re-run examples that failed with a backend error (HTTP 500, timeout) instead of skipping them")
     ap.add_argument("--corrupt", type=float, default=0.0, help="gold: fraction of replies to corrupt")
     args = ap.parse_args(argv)
 
@@ -77,7 +79,11 @@ def main(argv=None):
         path = outdir / f"{task}.jsonl"
         done = set()
         if path.exists():
-            done = {json.loads(line)["id"] for line in path.open()}
+            rows = [json.loads(line) for line in path.open()]
+            if args.retry_errors and any(r["error"] for r in rows):
+                rows = [r for r in rows if not r["error"]]
+                path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+            done = {r["id"] for r in rows}
         todo = [r for r in load_test(Path(args.data), task, args.n or None, args.split) if r["id"] not in done]
         sys_prompt = prompts.system_prompt(task, with_schema=not args.no_schema)
         print(f"[{name}] {task}: {len(done)} done, {len(todo)} to run", flush=True)
