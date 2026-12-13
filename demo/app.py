@@ -85,12 +85,14 @@ def show_result(task: str, res: engine.Result, gold: dict | None):
         st.error(f"Error: {res.error}")
     if res.scores:
         s = res.scores
-        cols = st.columns(4)
-        cols[0].metric("Score", f"{s['score'] * 100:.0f}%")
-        cols[1].metric("Valid JSON schema", "yes" if s["schema_valid"] else "no")
-        for col, k in zip(cols[2:], HEADLINE[task][:2]):
-            col.metric(k.replace("_", " "), f"{s[k] * 100:.0f}%",
-                       help="error rate: lower is better" if k == "under_severity" else None)
+        # 2x2 grid: four tiles in one row get truncated ("10…") when models are shown side by side.
+        tiles = [("Score", f"{s['score'] * 100:.0f}%", None),
+                 ("Valid JSON", "yes" if s["schema_valid"] else "no", "Matches the task's JSON Schema")]
+        tiles += [(k.replace("_", " "), f"{s[k] * 100:.0f}%",
+                   "error rate: lower is better" if k == "under_severity" else None) for k in HEADLINE[task][:2]]
+        for i in range(0, len(tiles), 2):
+            for col, (label, value, hlp) in zip(st.columns(2), tiles[i:i + 2]):
+                col.metric(label, value, help=hlp)
     elif res.schema_errors:
         st.warning("Doesn't match the output schema.")
     else:
