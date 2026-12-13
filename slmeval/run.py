@@ -19,7 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from slmgen import schemas
+from slmgen import config, schemas
 
 from . import backends, prompts, scoring
 
@@ -61,12 +61,14 @@ def main(argv=None):
     name = args.name or "_".join(filter(None, [
         args.backend, model_label.replace(":", "-").replace("/", "-"),
         f"effort-{args.effort}" if args.backend == "anthropic" else None,
-        "constrained" if args.constrained else None, "noschema" if args.no_schema else None]))
+        "constrained" if args.constrained else None, "noschema" if args.no_schema else None,
+        f"spec-{config.SPEC_VERSION}"]))
     outdir = Path(args.out) / name
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "run.json").write_text(json.dumps({
         "backend": args.backend, "model": model_label, "effort": args.effort if args.backend == "anthropic" else None,
         "constrained": args.constrained, "schema_in_prompt": not args.no_schema, "split": args.split,
+        "spec": config.SPEC_VERSION,
     }, indent=2) + "\n")
     workers = args.workers or (4 if args.backend == "anthropic" else 1)
     backend = make_backend(args)

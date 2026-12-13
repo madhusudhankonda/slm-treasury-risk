@@ -43,7 +43,9 @@ def sidebar() -> list[engine.ModelSpec]:
     elif not local:
         st.sidebar.warning("Ollama has no models yet. Run `ollama pull qwen3:4b`.")
     else:
-        default = [m for m in local if m.startswith("qwen3:4b")][:1] or local[:1]
+        # Base model plus any fine-tuned experts, so base vs fine-tuned shows side by side by default.
+        default = ([m for m in local if m.startswith("qwen3:4b")][:1]
+                   + [m for m in local if m.startswith(engine.FINETUNED_PREFIX)]) or local[:1]
         chosen = st.sidebar.multiselect("Local (Ollama)", local, default=default)
         constrained = st.sidebar.toggle("Constrained JSON", help="Ollama forces schema-shaped output "
                                         "(the `_constrained` baseline run).")
@@ -174,7 +176,7 @@ def tab_report():
     rows = []
     for r in runs:
         t = r["tasks"]
-        row = {"run": r["name"]}
+        row = {"run": r["name"], "spec": r["spec"]}
         for k in TASK_ORDER:
             row[engine.TASKS[k][0]] = t[k]["score"] * 100 if k in t else None
         present = [k for k in TASK_ORDER if k in t]

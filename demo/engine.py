@@ -24,6 +24,9 @@ DATA = ROOT / "data"
 RESULTS = ROOT / "results"
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434")
 FRONTIER_MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"]
+# Fine-tuned experts are served by Ollama under names starting with this prefix (e.g. ndb-risk-qwen3-4b).
+# They were trained without the JSON Schema in the prompt, so they are prompted the same way.
+FINETUNED_PREFIX = "ndb-"
 
 TASKS = {
     "router_guardrail": ("Router / guardrail", "Router (~1B)",
@@ -49,8 +52,12 @@ class ModelSpec:
     constrained: bool = False
 
     @property
+    def finetuned(self) -> bool:
+        return self.backend == "ollama" and self.model.startswith(FINETUNED_PREFIX)
+
+    @property
     def label(self) -> str:
-        return self.model + (" (constrained)" if self.constrained else "")
+        return self.model + (" (fine-tuned)" if self.finetuned else "") + (" (constrained)" if self.constrained else "")
 
     def make(self):
         if self.backend == "ollama":
@@ -122,7 +129,7 @@ def _cost(model: str, c) -> float | None:
 
 def run(task: str, text: str, spec: ModelSpec, gold: dict | None = None) -> Result:
     """Send one input to one model with the same prompt the baselines use, and score it if a gold label exists."""
-    c = spec.make().complete(prompts.system_prompt(task), text, schemas.ALL[task])
+    c = spec.make().complete(prompts.system_prompt(task, with_schema=not spec.finetuned), text, schemas.ALL[task])
     pred = scoring.parse_json(c.text)
     return Result(
         model=spec.label, raw=c.text, pred=pred, latency_s=c.latency_s,

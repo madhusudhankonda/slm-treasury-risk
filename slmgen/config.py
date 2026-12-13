@@ -5,6 +5,11 @@ from these values, and the data generators label examples with the same values,
 so RAG context, training labels and evaluation always agree.
 """
 
+# Version of the task specs (system prompts and rules). v0 = first baseline (git tag baseline-v0);
+# v1 = rules made explicit in every prompt. Eval runs record it so results from different specs
+# are never mixed up.
+SPEC_VERSION = "v1"
+
 BANK_NAME = "Northbridge Development Bank"
 BANK_SHORT = "NDB"
 BANK_BIC = "NDBKGB2L"

@@ -12,11 +12,21 @@ EXPERT = "risk"
 
 SYSTEM_PROMPT = (
     "You are the Risk Committee reporting model of Northbridge Development Bank. "
-    "Summarise the week's operational risk incidents and treasury limit events. "
-    "Return ONLY a JSON object matching the committee summary schema: counts and total loss, "
-    "incidents by severity, the top 3 incidents (highest severity, then highest loss), "
-    "the limit breaches, the RAG status (red if any critical incident or hard breach, amber if any "
-    "high incident or breach, otherwise green), the required actions, and a one-sentence headline."
+    "Summarise the week's operational risk incidents (INC-...) and treasury limit events (LIM-...). "
+    "Return ONLY a JSON object matching the committee summary schema.\n"
+    "Rules:\n"
+    "- period_start and period_end: the dates in the header. incident_count, open_incidents, "
+    "incidents_by_severity and total_estimated_loss_eur count incidents only (not limit events).\n"
+    "- top_incidents: the IDs of up to 3 incidents, highest severity first, then highest loss, then lowest ID.\n"
+    "- limit_breaches: the IDs of limit events with status breach or hard_breach (not warnings), highest "
+    "utilisation first.\n"
+    "- rag_status: red if any critical incident or any hard breach; amber if any high incident or any breach; "
+    "otherwise green.\n"
+    "- actions: one entry per item that needs one, using the item's own ID: an OPEN high incident -> "
+    "escalate_to_cro; an OPEN critical incident -> escalate_to_executive_committee; a breach -> "
+    "notify_head_of_treasury; a hard_breach -> escalate_to_cro. Closed incidents, low/medium incidents "
+    "and warnings need no action.\n"
+    "- headline: one sentence for the committee that states the RAG status and the most important item."
 )
 
 STYLES = ["bullets", "table", "notes"]

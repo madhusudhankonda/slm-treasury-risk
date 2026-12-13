@@ -45,6 +45,7 @@ def cost_usd(model: str, rows: list[dict]) -> float | None:
 
 def summarise(run_dir: Path) -> dict:
     meta = json.loads((run_dir / "run.json").read_text())
+    meta.setdefault("spec", "v0")  # runs made before spec versioning (git tag baseline-v0)
     tasks = {}
     for task in TASK_ORDER:
         p = run_dir / f"{task}.jsonl"
@@ -66,7 +67,7 @@ def summarise(run_dir: Path) -> dict:
             "avg_output_tokens": statistics.mean(r["output_tokens"] for r in rows),
             "cost_per_1k_usd": (c / len(rows) * 1000) if c is not None else None,
         }
-    return {"name": run_dir.name, "meta": meta, "tasks": tasks}
+    return {"name": run_dir.name, "spec": meta["spec"], "meta": meta, "tasks": tasks}
 
 
 def fmt(x, kind="pct"):
@@ -79,17 +80,18 @@ def render(runs: list[dict]) -> str:
     out = ["# Baseline results\n",
            "Scores are percentages on the held-out test set. `score` is each task's headline metric "
            "(see docs/tasks.md). Cost is per 1,000 requests at list API prices; local models show "
-           "no marginal API cost.\n"]
+           "no marginal API cost. `spec` is the version of the task instructions the run used: v0 is the "
+           "first baseline (git tag `baseline-v0`), v1 states every policy rule explicitly.\n"]
     out.append("## Headline\n")
-    out.append("| Run | " + " | ".join(TASK_ORDER) + " | mean | JSON valid | p50 latency | $/1k req |")
-    out.append("|---|" + "---|" * (len(TASK_ORDER) + 4))
+    out.append("| Run | spec | " + " | ".join(TASK_ORDER) + " | mean | JSON valid | p50 latency | $/1k req |")
+    out.append("|---|---|" + "---|" * (len(TASK_ORDER) + 4))
     for r in runs:
         t = r["tasks"]
         scores = [t[k]["score"] for k in TASK_ORDER if k in t]
         valid = [t[k]["schema_valid"] for k in TASK_ORDER if k in t]
         lat = [t[k]["latency_p50_s"] for k in TASK_ORDER if k in t]
         costs = [t[k]["cost_per_1k_usd"] for k in TASK_ORDER if k in t and t[k]["cost_per_1k_usd"] is not None]
-        out.append(f"| {r['name']} | " + " | ".join(fmt(t[k]["score"]) if k in t else "–" for k in TASK_ORDER)
+        out.append(f"| {r['name']} | {r['spec']} | " + " | ".join(fmt(t[k]["score"]) if k in t else "–" for k in TASK_ORDER)
                    + f" | **{fmt(statistics.mean(scores)) if scores else '–'}** | {fmt(statistics.mean(valid)) if valid else '–'}"
                    + f" | {fmt(statistics.median(lat), 's') if lat else '–'}"
                    + f" | {fmt(statistics.mean(costs), 'usd') if costs else '$0 (local)'} |")
@@ -120,6 +122,7 @@ def main(argv=None):
     root = Path(args.results)
     runs = [summarise(d) for d in sorted(root.iterdir()) if (d / "run.json").exists()
             and (args.include_gold or not d.name.startswith("gold"))]
+    runs.sort(key=lambda r: (r["spec"], r["name"]))
     (root / "report.json").write_text(json.dumps(runs, indent=2) + "\n")
     (root / "report.md").write_text(render(runs))
     print(render(runs))

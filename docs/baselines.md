@@ -33,3 +33,23 @@ so you can start with `--n 20` and grow it.
 
 The same commands work against any Ollama host (`--host http://gpu-box:11434`). Fine-tuning (Phase 3) is where a
 GPU matters: LoRA on a 4B model needs about 16 to 24 GB of VRAM and a few hours on a single cloud GPU.
+
+## Spec versions: keeping the "before" picture
+
+The task instructions are versioned (`SPEC_VERSION` in `slmgen/config.py`) and every run records the version it used.
+Nothing is overwritten: each run has its own folder in `results/`, and the report shows a `spec` column.
+
+| Spec | What changed | Where to find it |
+|---|---|---|
+| v0 | First baseline. Prompts named the policy but left some rules implicit (incident client impact, summary actions, limit action mapping). | git tag `baseline-v0`; runs without a `spec-` suffix in `results/` |
+| v1 | Every rule the labels depend on is written into the prompt. Inputs and labels are identical to v0; only the system prompts changed. | runs ending `_spec-v1` |
+
+The story for the demo and write-up has three steps, all on the same test examples:
+
+1. **v0 baselines**: what models do out of the box with loosely written instructions.
+2. **v1 baselines**: how much precise specifications help on their own (base Qwen3 4B and Sonnet).
+3. **v1 fine-tuned**: what LoRA fine-tuning adds on top, compared like for like with v1 base Qwen and Sonnet.
+
+Fine-tuned experts are served from Ollama under names starting with `ndb-` (for example `ndb-risk-qwen3-4b`).
+The playground recognises that prefix, prompts them without the JSON Schema (as they were trained), and shows them
+next to base Qwen and Sonnet with the correct answer alongside.
